@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Added a markdown preview toggle to the file editor toolbar for `.md` and `.markdown` files, letting you switch between raw source editing and rendered preview with a single click.
+
 ## [0.10.2] - 2026-05-17
 
 ### Changed

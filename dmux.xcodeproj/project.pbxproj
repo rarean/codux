@@ -17,6 +17,7 @@
 		F11000000000000000000003 /* FileBrowserPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12000000000000000000003 /* FileBrowserPanelView.swift */; };
 			B10000000000000000000064 /* ProjectFileEditorTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000066 /* ProjectFileEditorTheme.swift */; };
 			B10000000000000000000063 /* NativeSourceEditorTextPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000065 /* NativeSourceEditorTextPreview.swift */; };
+			B10000000000000000000069 /* WorkspaceMarkdownPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000072 /* WorkspaceMarkdownPreviewView.swift */; };
 			B10000000000000000000065 /* WorktreeTaskDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000067 /* WorktreeTaskDialog.swift */; };
 			B10000000000000000000066 /* WorktreeReviewPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000068 /* WorktreeReviewPanelView.swift */; };
 			DADB00000000000000000001 /* AgentDriverService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DADA00000000000000000001 /* AgentDriverService.swift */; };
@@ -327,6 +328,7 @@
 		C10000000000000000000049 /* AIProjectHistoryService+OpenCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIProjectHistoryService+OpenCode.swift"; sourceTree = "<group>"; };
 		C10000000000000000000070 /* KiroToolDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KiroToolDriver.swift; sourceTree = "<group>"; };
 		C10000000000000000000071 /* AIProjectHistoryService+Kiro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIProjectHistoryService+Kiro.swift"; sourceTree = "<group>"; };
+		C10000000000000000000072 /* WorkspaceMarkdownPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceMarkdownPreviewView.swift; sourceTree = "<group>"; };
 		C10000000000000000000050 /* AppTerminalGhosttyThemes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTerminalGhosttyThemes.swift; sourceTree = "<group>"; };
 		C10000000000000000000051 /* AIProjectHistoryIndexingProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProjectHistoryIndexingProfile.swift; sourceTree = "<group>"; };
 		C10000000000000000000052 /* AIProjectHistoryService+Concurrency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIProjectHistoryService+Concurrency.swift"; sourceTree = "<group>"; };
@@ -780,6 +782,7 @@
 				6BB0B4E1F0E64E4B5CB5DA52 /* WorkspaceView.swift */,
 				C10000000000000000000064 /* WorkspaceFileEditorView.swift */,
 				C10000000000000000000065 /* NativeSourceEditorTextPreview.swift */,
+				C10000000000000000000072 /* WorkspaceMarkdownPreviewView.swift */,
 			);
 			path = Workspace;
 			sourceTree = "<group>";
@@ -1070,6 +1073,7 @@
 				C8461EAEE2D7232AE6C7E131 /* WorkspaceView.swift in Sources */,
 				B10000000000000000000062 /* WorkspaceFileEditorView.swift in Sources */,
 				B10000000000000000000063 /* NativeSourceEditorTextPreview.swift in Sources */,
+				B10000000000000000000069 /* WorkspaceMarkdownPreviewView.swift in Sources */,
 				832966AE5D44C7932DAF4305 /* XcodeBundleModule.swift in Sources */,
 				A8B33C70370354EC1B39A24A /* main.swift in Sources */,
 			);

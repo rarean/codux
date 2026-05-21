@@ -31,6 +31,7 @@ struct WorkspaceFileEditorView: View {
     @State private var editorReportedDirty = false
     @State private var statusMessage: String?
     @State private var pendingAction: WorkspaceEditorPendingAction?
+    @State private var showMarkdownPreview = false
 
     init(model: AppModel, tab: WorkspaceFileTab, isSelected: Bool) {
         self.model = model
@@ -48,6 +49,11 @@ struct WorkspaceFileEditorView: View {
             appearance: model.terminalAppearance,
             fontSize: model.appSettings.terminalFontSize
         )
+    }
+
+    private var isMarkdownFile: Bool {
+        let ext = tab.fileURL.pathExtension.lowercased()
+        return ext == "md" || ext == "markdown"
     }
 
     private var canEdit: Bool {
@@ -148,6 +154,21 @@ struct WorkspaceFileEditorView: View {
             }
             .disabled(!canEdit)
 
+            if isMarkdownFile && canEdit {
+                WorkspaceEditorToolbarButton(
+                    symbol: "doc.richtext",
+                    isActive: showMarkdownPreview,
+                    help: showMarkdownPreview
+                        ? String(localized: "files.preview.markdown_edit", defaultValue: "Edit Markdown", bundle: .module)
+                        : String(localized: "files.preview.markdown_preview", defaultValue: "Preview Markdown", bundle: .module)
+                ) {
+                    showMarkdownPreview.toggle()
+                    if !showMarkdownPreview {
+                        activateEditorKeyboard(requestFocus: true)
+                    }
+                }
+            }
+
             WorkspaceEditorToolbarButton(symbol: "square.and.arrow.down", help: String(localized: "files.preview.save_as", defaultValue: "Save As", bundle: .module)) {
                 saveAs()
             }
@@ -175,27 +196,32 @@ struct WorkspaceFileEditorView: View {
     private var content: some View {
         switch preview.state {
         case .text:
-            NativeSourceEditorTextPreview(
-                text: $textContent,
-                editorTheme: editorTheme,
-                focusToken: editorFocusToken,
-                renderToken: editorRenderToken,
-                copyToken: editorCopyToken,
-                pasteToken: editorPasteToken,
-                undoToken: editorUndoToken,
-                redoToken: editorRedoToken,
-                findToken: editorFindToken,
-                snapshotToken: editorSnapshotToken,
-                markSavedToken: editorMarkSavedToken,
-                fileURL: tab.fileURL,
-                isLargeFileMode: isLargeFileMode,
-                onFocused: { activateEditorKeyboard() },
-                onDirtyChanged: { editorReportedDirty = $0 },
-                onTextSnapshot: handleSnapshot,
-                onSaveRequested: requestSave
-            )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipped()
+            if showMarkdownPreview && isMarkdownFile {
+                WorkspaceMarkdownPreviewView(text: savedTextContent, editorTheme: editorTheme)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                NativeSourceEditorTextPreview(
+                    text: $textContent,
+                    editorTheme: editorTheme,
+                    focusToken: editorFocusToken,
+                    renderToken: editorRenderToken,
+                    copyToken: editorCopyToken,
+                    pasteToken: editorPasteToken,
+                    undoToken: editorUndoToken,
+                    redoToken: editorRedoToken,
+                    findToken: editorFindToken,
+                    snapshotToken: editorSnapshotToken,
+                    markSavedToken: editorMarkSavedToken,
+                    fileURL: tab.fileURL,
+                    isLargeFileMode: isLargeFileMode,
+                    onFocused: { activateEditorKeyboard() },
+                    onDirtyChanged: { editorReportedDirty = $0 },
+                    onTextSnapshot: handleSnapshot,
+                    onSaveRequested: requestSave
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
+            }
         case .largeText(_):
             VStack(spacing: 10) {
                 Image(systemName: "doc.text.magnifyingglass")
@@ -316,6 +342,7 @@ struct WorkspaceFileEditorView: View {
         editorReportedDirty = false
         editorRenderToken &+= 1
         editorFocusToken &+= 1
+        showMarkdownPreview = false
         model.setWorkspaceFileTabDirty(tab.id, isDirty: false)
         statusMessage = nil
     }
